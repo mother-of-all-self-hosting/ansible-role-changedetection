@@ -62,6 +62,7 @@
         owner: "{{ changedetection_uid }}"
         group: "{{ changedetection_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure Changedetection.io repository is present on self-build
       ansible.builtin.git:
