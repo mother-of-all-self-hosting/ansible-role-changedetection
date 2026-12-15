@@ -232,6 +232,8 @@ changedetection_container_cleanup_command: |
 # Valid values: TRACE, DEBUG(default), INFO, SUCCESS, WARNING, ERROR, CRITICAL
 changedetection_environment_variables_logger_level: INFO
 
+changedetection_environment_variables_allow_notification_destination_iana_private: false
+
 changedetection_http_proxy: ""
 changedetection_https_proxy: ""
 changedetection_no_proxy: ""
