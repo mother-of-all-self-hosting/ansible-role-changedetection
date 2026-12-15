@@ -228,6 +228,10 @@ changedetection_container_cleanup_command: |
   echo "Failed to remove stale container {{ changedetection_identifier }} after {{ changedetection_container_cleanup_timeout_seconds }} attempts" >&2;
   exit 1
 
+# Specify the log level
+# Valid values: TRACE, DEBUG(default), INFO, SUCCESS, WARNING, ERROR, CRITICAL
+changedetection_environment_variables_logger_level: INFO
+
 changedetection_http_proxy: ""
 changedetection_https_proxy: ""
 changedetection_no_proxy: ""
