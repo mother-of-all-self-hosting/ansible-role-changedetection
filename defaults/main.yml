@@ -233,7 +233,10 @@ changedetection_https_proxy: ""
 changedetection_no_proxy: ""
 
 changedetection_base_url: "{{ changedetection_scheme }}://{{ changedetection_hostname }}{{ changedetection_path_prefix }}"
-changedetection_proxy_headers: true
+
+# Control if HTTP headers sent from the reverse proxy are respected
+# cf. https://github.com/dgtlmoon/changedetection.io/wiki/Running-changedetection.io-behind-a-reverse-proxy
+changedetection_proxy_headers: "{{ changedetection_container_labels_traefik_enabled }}"
 
 changedetection_hide_referer: false
 
