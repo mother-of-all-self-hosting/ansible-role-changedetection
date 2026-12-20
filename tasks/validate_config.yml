@@ -14,9 +14,14 @@
   with_items:
     - { "old": "changedetection_data_dir_path", "new": "changedetection_data_path" }
     - { "old": "changedetection_container_http_bind_port", "new": "changedetection_container_http_host_bind_port" }
+    - { "old": "changedetection_playwright_driver_url", "new": "changedetection_changedetection_environment_variables_playwright_driver_url" }
+    - { "old": "changedetection_http_proxy", "new": "changedetection_environment_variables_http_proxy" }
+    - { "old": "changedetection_https_proxy", "new": "changedetection_environment_variables_https_proxy" }
+    - { "old": "changedetection_no_proxy", "new": "changedetection_environment_variables_no_proxy" }
+    - { "old": "changedetection_proxy_headers", "new": "changedetection_environment_variables_use_x_settings" }
+    - { "old": "changedetection_hide_referer", "new": "changedetection_environment_variables_hide_referer" }
     - { "old": "changedetection_http_header_content_permission_policy", "new": "changedetection_http_header_permissions_policy" }
     - { "old": "changedetection_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
-    - { "old": "changedetection_playwright_driver_url", "new": "changedetection_changedetection_environment_variables_playwright_driver_url" }
 
 - name: (Deprecation) Catch and report Changedetection.io Playwright driver variables
   ansible.builtin.fail:
