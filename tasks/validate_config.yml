@@ -22,6 +22,8 @@
     - { "old": "changedetection_hide_referer", "new": "changedetection_environment_variables_hide_referer" }
     - { "old": "changedetection_http_header_content_permission_policy", "new": "changedetection_http_header_permissions_policy" }
     - { "old": "changedetection_container_image_force_pull", "new": "<removed> (the new community.docker.docker_image_pull module handles this natively)" }
+    - { "old": "changedetection_http_header_xss_protection", "new": "<removed> (deprecated; use changedetection_http_header_content_security_policy instead)" }
+    - { "old": "changedetection_floc_optout_enabled", "new": "<removed> (FLoC opt-out setting is obsolete)" }
 
 - name: (Deprecation) Catch and report Changedetection.io Playwright driver variables
   ansible.builtin.fail:
