@@ -35,6 +35,9 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --env-file={{ changedetection_base_path }}/env \
       --label-file={{ changedetection_base_path }}/labels \
       --mount type=bind,src={{ changedetection_data_path }},dst=/datastore \
+      {% for volume in changedetection_container_additional_volumes %}
+      --mount type={{ volume.type | default('bind' if '/' in volume.src else 'volume') }},src={{ volume.src }},dst={{ volume.dst }}{{ (',' + volume.options) if volume.options | default('') else '' }} \
+      {% endfor %}
       --tmpfs=/tmp:rw,noexec,nosuid,size={{ changedetection_container_tmpfs_tmp_size }} \
       {% for arg in changedetection_container_extra_arguments %}
       {{ arg }} \
